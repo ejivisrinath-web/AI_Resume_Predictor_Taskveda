@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Predictor</title>
+  <meta name="description" content="AI Resume Predictor - Compare your resume with job requirements and get a suitability score, shortlisting prediction, missing skills, and improvement suggestions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="bg-orb bg-orb--a"></div>
+  <div class="bg-orb bg-orb--b"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="AI Resume Predictor home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7C5CFC"/>
+                <stop offset="100%" stop-color="#2DD4BF"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z" fill="url(#lg)" opacity="0.9"/>
+            <circle cx="12" cy="11.5" r="3.2" fill="#0B1020"/>
+            <circle cx="12" cy="11.5" r="1.8" fill="url(#lg)"/>
+          </svg>
+        </span>
+        <span class="brand__name">AI Resume <span class="accent">Predictor</span></span>
+      </a>
+      <div class="nav__meta">
+        <span class="pill pill--live"><span class="dot"></span>AI-Powered Analysis</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">
+          <span class="eyebrow__line"></span>
+          Smart hiring insights, instantly
+        </p>
+        <h1 class="hero__title">
+          Know your
+          <span class="text-gradient">shortlist chances</span>
+          before you apply.
+        </h1>
+        <p class="hero__lead">
+          Upload your resume, paste the job description, and let our AI compare them in seconds.
+          Get a suitability score, shortlisting prediction, missing skills, and a clear improvement plan.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#workspace">
+            <span>Analyze my resume</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="hero__trust">
+            <div class="avatars" aria-hidden="true">
+              <span class="avatar" style="background:#7C5CFC;">A</span>
+              <span class="avatar" style="background:#2DD4BF;">J</span>
+              <span class="avatar" style="background:#F59E8C;">S</span>
+            </div>
+            <span>Trusted for smarter career moves</span>
+          </div>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__value">3D</span>
+            <span class="stat__label">Visual insights</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">AI</span>
+            <span class="stat__label">Skill matching</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">&lt; 5s</span>
+            <span class="stat__label">Instant results</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="visual-card">
+          <div class="visual-card__top">
+            <span class="visual-card__label">
+              <span class="dot dot--teal"></span>
+              Live AI model
+            </span>
+            <span class="visual-card__badge">v1.0</span>
+          </div>
+          <div id="three-root" class="three-root" aria-label="3D AI visualization" role="img"></div>
+          <div class="visual-card__overlay">
+            <div class="overlay-chip overlay-chip--tl">
+              <span class="overlay-chip__icon">🎯</span>
+              <div>
+                <div class="overlay-chip__title">Skill Match</div>
+                <div class="overlay-chip__sub">Real-time scoring</div>
+              </div>
+            </div>
+            <div class="overlay-chip overlay-chip--br">
+              <span class="overlay-chip__icon">📈</span>
+              <div>
+                <div class="overlay-chip__title">Shortlist Prediction</div>
+                <div class="overlay-chip__sub">Data-driven</div>
+              </div>
+            </div>
+          </div>
+          <div class="visual-card__bottom">
+            <div class="mini-metric">
+              <span class="mini-metric__label">Match accuracy</span>
+              <div class="mini-metric__bar"><span class="mini-metric__fill" style="width:92%"></span></div>
+            </div>
+            <span class="mini-metric__value">92%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workspace -->
+  <section class="workspace" id="workspace">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__line"></span>Analysis workspace<span class="eyebrow__line"></span></p>
+        <h2 class="section-title">Test your resume against any job</h2>
+        <p class="section-lead">Provide your resume and the job description below. We'll handle the rest.</p>
+      </div>
+
+      <div class="workspace__grid">
+        <!-- Resume panel -->
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__icon panel__icon--purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="panel__title">Your resume</h3>
+              <p class="panel__sub">Upload a file or paste your resume text</p>
+            </div>
+          </div>
+
+          <div class="dropzone" id="resumeDropzone" tabindex="0" role="button" aria-label="Upload resume file">
+            <input type="file" id="resumeFile" accept=".pdf,.docx,.txt,.md" hidden />
+            <div class="dropzone__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div class="dropzone__text">
+              <span class="dropzone__primary"><span class="link">Click to upload</span> or drag & drop</span>
+              <span class="dropzone__secondary">PDF, DOCX, or TXT (max 5 MB)</span>
+            </div>
+            <div class="file-badge" id="resumeFileBadge" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <div class="field__row">
+              <label class="field__label" for="resumeText">Resume text</label>
+              <button type="button" class="btn-ghost" id="clearResumeBtn">Clear</button>
+            </div>
+            <textarea id="resumeText" class="textarea" rows="10" placeholder="Paste your resume here, or upload a file above to auto-extract the text..."></textarea>
+            <div class="field__meta">
+              <span id="resumeCount">0 characters</span>
+              <span class="field__hint">Tip: include skills, experience, and education.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- JD panel -->
+        <div class="panel">
+          <div class="panel__head">
+            <div class="panel__icon panel__icon--teal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="panel__title">Job description</h3>
+              <p class="panel__sub">Paste the role requirements you're targeting</p>
+            </div>
+          </div>
+
+          <div class="dropzone dropzone--compact" id="jdDropzone" tabindex="0" role="button" aria-label="Upload job description file">
+            <input type="file" id="jdFile" accept=".pdf,.docx,.txt,.md" hidden />
+            <div class="dropzone__text dropzone__text--row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span><span class="link">Upload JD file</span> <span class="muted">(optional)</span></span>
+            </div>
+            <div class="file-badge" id="jdFileBadge" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <div class="field__row">
+              <label class="field__label" for="jdText">Job description text</label>
+              <button type="button" class="btn-ghost" id="clearJdBtn">Clear</button>
+            </div>
+            <textarea id="jdText" class="textarea" rows="13" placeholder="Paste the job description here...&#10;&#10;Example: We are looking for a Software Engineer with experience in JavaScript, React, Node.js, REST APIs, SQL, and Git. 2+ years of experience required. Bachelor's degree in Computer Science preferred."></textarea>
+            <div class="field__meta">
+              <span id="jdCount">0 characters</span>
+              <span class="field__hint">Include responsibilities & required skills.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-bar__left">
+          <label class="toggle">
+            <input type="checkbox" id="demoToggle" />
+            <span class="toggle__ui"></span>
+            <span class="toggle__label">Use sample data</span>
+          </label>
+        </div>
+        <button class="btn btn--primary btn--lg" id="analyzeBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Analyze Match</span>
+        </button>
+        <div class="action-bar__right">
+          <span class="muted small">Runs locally &bull; Your data stays in this session</span>
+        </div>
+      </div>
+
+      <div id="errorBox" class="alert alert--error" role="alert" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="results" id="results" aria-live="polite">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span>Your results</p>
+          <h2 class="section-title">Suitability analysis</h2>
+        </div>
+        <button class="btn btn--ghost" id="resetBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-13.357 2m13.357-2H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>New analysis</span>
+        </button>
+      </div>
+
+      <div class="results__grid">
+        <!-- Score card -->
+        <div class="card score-card">
+          <div class="card__head">
+            <h3 class="card__title">Suitability score</h3>
+            <span class="pill" id="predictionPill">—</span>
+          </div>
+          <div class="score-card__body">
+            <div class="gauge">
+              <svg class="gauge__svg" viewBox="0 0 220 220">
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7C5CFC" />
+                    <stop offset="100%" stop-color="#2DD4BF" />
+                  </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="92" class="gauge__track" />
+                <circle cx="110" cy="110" r="92" class="gauge__fill" id="gaugeFill" />
+              </svg>
+              <div class="gauge__center">
+                <span class="gauge__value" id="scoreValue">0</span>
+                <span class="gauge__suffix">/100</span>
+                <span class="gauge__label">Match score</span>
+              </div>
+            </div>
+            <div class="score-card__verdict">
+              <p class="verdict__label">Shortlisting prediction</p>
+              <p class="verdict__value" id="verdictValue">—</p>
+              <p class="verdict__note" id="verdictNote">Run an analysis to see your prediction.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown card -->
+        <div class="card breakdown-card">
+          <div class="card__head">
+            <h3 class="card__title">Match breakdown</h3>
+            <span class="muted small">How you compare</span>
+          </div>
+          <div class="breakdown">
+            <div class="breakdown__row">
+              <div class="breakdown__meta">
+                <span class="breakdown__label">Skills match</span>
+                <span class="breakdown__value" id="metricSkills">0%</span>
+              </div>
+              <div class="bar"><span class="bar__fill" id="barSkills" style="width:0%"></span></div>
+            </div>
+            <div class="breakdown__row">
+              <div class="breakdown__meta">
+                <span class="breakdown__label">Keyword relevance</span>
+                <span class="breakdown__value" id="metricKeywords">0%</span>
+              </div>
+              <div class="bar"><span class="bar__fill bar__fill--teal" id="barKeywords" style="width:0%"></span></div>
+            </div>
+            <div class="breakdown__row">
+              <div class="breakdown__meta">
+                <span class="breakdown__label">Experience alignment</span>
+                <span class="breakdown__value" id="metricExperience">0%</span>
+              </div>
+              <div class="bar"><span class="bar__fill bar__fill--amber" id="barExperience" style="width:0%"></span></div>
+            </div>
+            <div class="breakdown__row">
+              <div class="breakdown__meta">
+                <span class="breakdown__label">Education match</span>
+                <span class="breakdown__value" id="metricEducation">0%</span>
+              </div>
+              <div class="bar"><span class="bar__fill bar__fill--rose" id="barEducation" style="width:0%"></span></div>
+            </div>
+          </div>
+          <div class="breakdown__footer">
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="statMatched">0</span>
+              <span class="mini-stat__label">Matched skills</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="statMissing">0</span>
+              <span class="mini-stat__label">Missing skills</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="statTotal">0</span>
+              <span class="mini-stat__label">JD skills found</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills + suggestions -->
+      <div class="results__grid results__grid--lower">
+        <div class="card">
+          <div class="card__head">
+            <h3 class="card__title">Matched skills</h3>
+            <span class="count-badge count-badge--good" id="matchedCount">0</span>
+          </div>
+          <p class="card__hint">Skills from the job description found in your resume.</p>
+          <div class="chips" id="matchedSkills">
+            <span class="chip chip--empty">No analysis yet</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h3 class="card__title">Missing skills</h3>
+            <span class="count-badge count-badge--warn" id="missingCount">0</span>
+          </div>
+          <p class="card__hint">Skills mentioned in the job description but not detected in your resume.</p>
+          <div class="chips" id="missingSkills">
+            <span class="chip chip--empty">No analysis yet</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="results__grid results__grid--lower">
+        <div class="card card--suggestion">
+          <div class="card__head">
+            <div class="suggestion-title">
+              <span class="suggestion-icon">💡</span>
+              <h3 class="card__title">Top improvement suggestion</h3>
+            </div>
+          </div>
+          <p class="suggestion-text" id="improvementSuggestion">Run an analysis to get a personalized suggestion.</p>
+          <ul class="suggestion-list" id="suggestionList"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h3 class="card__title">Strengths & notes</h3>
+          </div>
+          <ul class="notes-list" id="strengthsList">
+            <li class="notes-list__empty">Your strengths will appear here after analysis.</li>
+          </ul>
+          <div class="note-box" id="experienceNote">
+            <span class="note-box__label">Experience note</span>
+            <p class="note-box__text">—</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__name">AI Resume <span class="accent">Predictor</span></span>
+        <p class="footer__tag">Smarter applications. Better outcomes.</p>
+      </div>
+      <div class="footer__meta">
+        <span>Built with AI-powered skill matching</span>
+        <span class="footer__sep">&bull;</span>
+        <span>&copy; 2026 AI Resume Predictor</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
