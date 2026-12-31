@@ -1,0 +1,9 @@
+{
+  "name": "ai-resume-predictor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Resume Predictor - 3D AI resume shortlisting predictor",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
